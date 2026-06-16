@@ -1,0 +1,51 @@
+CREATE DATABASE db_filmes_uniflix;
+use db_filmes_uniflix;
+
+create table tbl_filmes (
+	id int not null auto_increment primary key,
+    nome varchar (80) not null,
+    genero varchar (30) not null,
+    idade varchar (255) not null,
+    
+    unique index(id),
+    unique key(id)
+);
+
+
+show tables;
+
+	insert into tbl_filmes (nome, genero, idade)
+	values ('Homem Aranha 2', 'Ação', '+12')
+    
+    select * from tbl_filmes
+    
+    USE db_filmes_uniflix;
+
+ALTER TABLE tbl_filmes
+ADD COLUMN sinopse VARCHAR(500) NOT NULL DEFAULT '';
+
+
+UPDATE tbl_filmes
+SET sinopse = 'Peter Parker enfrenta novos desafios enquanto tenta equilibrar sua vida pessoal e seu papel como Homem-Aranha.'
+WHERE id = 1;
+
+
+INSERT INTO tbl_filmes (nome, genero, idade, sinopse)
+VALUES
+('O Senhor dos Anéis: A Sociedade do Anel', 'Fantasia', '+12', 'Um jovem hobbit precisa destruir um anel poderoso para impedir que um senhor das trevas domine o mundo.'),
+('Vingadores: Ultimato', 'Ação', '+12', 'Um grupo de heróis se reúne para reverter os efeitos de uma catástrofe que dividiu o universo.'),
+('A Origem', 'Ficção Científica', '+14', 'Um especialista em invadir sonhos recebe a missão de plantar uma ideia na mente de um executivo.'),
+('Coringa', 'Drama', '+16', 'Um homem solitário e instável é gradualmente levado ao caos em uma cidade indiferente ao seu sofrimento.'),
+('Procurando Nemo', 'Animação', 'Livre', 'Um peixe-palhaço atravessa o oceano em busca do filho que foi capturado por mergulhadores.'),
+('Interestelar', 'Ficção Científica', '+12', 'Uma equipe de exploradores viaja através de um buraco de minhoca em busca de um novo lar para a humanidade.'),
+('Pantera Negra', 'Ação', '+12', 'O novo rei de uma nação tecnologicamente avançada precisa proteger seu povo de ameaças internas e externas.'),
+('Divertida Mente', 'Animação', 'Livre', 'As emoções de uma garota ganham vida e tentam ajudá-la a se adaptar a uma grande mudança em sua vida.'),
+('Pulp Fiction: Tempo de Violência', 'Crime', '+18', 'Histórias entrelaçadas de criminosos, assassinos e um boxeador se cruzam em Los Angeles.'),
+('A Forma da Água', 'Drama', '+14', 'Uma mulher solitária desenvolve uma conexão única com uma criatura mantida em segredo por um laboratório.'),
+('Free Guy: Assumindo o Controle', 'Comédia', '+12', 'Um homem descobre que vive dentro de um jogo eletrônico e decide se tornar o herói da própria história.'),
+('Cidade de Deus', 'Drama', '+18', 'A trajetória de jovens criados em uma comunidade marcada pela violência e pelo crime organizado.');
+
+SELECT * FROM tbl_filmes;
+
+DELETE FROM tbl_filmes
+WHERE id >= 16;
